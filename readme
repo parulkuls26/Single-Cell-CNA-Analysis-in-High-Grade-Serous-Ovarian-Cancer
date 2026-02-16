@@ -1,0 +1,64 @@
+Overview
+This project investigates chromosomal instability and clonal evolution in high-grade serous ovarian cancer (HGSOC) cell lines Kuramochi and Snu119 using low-pass single-cell whole genome sequencing (scWGS).
+Single cells were isolated from parental populations and expanded for 22 cell divisions to generate clonal populations:
+Kuramochi: Parent, C8, E10
+Snu119: Parent, A12, F12
+In total, 77 single cells were analysed.
+
+Workflow Summary
+
+1. Copy Number Profiling (AneuFinder)
+Low-pass scWGS BAM files were processed using AneuFinder with the following parameters:
+Genome assembly: hg38
+Bin size: 1 Mb
+GC correction applied
+Blacklisted regions removed
+Segmentation method: edivisive
+Chromosomes analysed: 1–22, X
+
+AneuFinder:
+Divided the genome into 1 Mb bins
+Counted reads per bin
+Applied GC bias correction
+Identified breakpoints via changepoint detection
+Assigned integer copy number states
+Generated per-cell CNA profiles
+
+Per-cell model outputs are stored in:
+AneuFinder_output/<sample>/MODELS/method-edivisive/
+
+From AneuFinder browser files:
+Genomic breakpoints were quantified per cell and per chromosome
+CNA size distributions were calculated
+Whole-chromosome vs sub-chromosomal alterations were classified
+This enables assessment of:
+Chromosomal instability (CIN)
+Distribution of structural alterations
+Clonal divergence from parental populations
+
+3. Phylogenetic Reconstruction (MEDICC2)
+Copy number profiles were analysed using MEDICC2 to infer evolutionary relationships.
+From branch_lengths.tsv:
+Total branch length per cell was calculated
+The initial diploid-to-ancestor internal branch was excluded
+Clone populations were compared via scatter plots
+Branch lengths provide a quantitative proxy for:
+Accumulated genomic alterations
+Rates of chromosomal instability over 22 divisions
+
+Biological Rationale
+The parental populations serve as a genomic baseline. Comparing parent and clone populations allows:
+Identification of pre-existing vs newly acquired CNAs
+Estimation of genomic instability rates
+Characterisation of tumour evolutionary dynamics
+Evaluation of chromosomal instability in HGSOC
+
+Key Question Addressed
+How do copy number alterations accumulate during short-term clonal expansion, and what does this reveal about tumour evolution and chromosomal instability rates?
+
+Tools Used
+AneuFinder
+MEDICC2
+R
+samtools
+BSgenome.Hsapiens.UCSC.hg38
